@@ -750,7 +750,7 @@ summary .hint { margin-left: auto; color: var(--faint); font-size: .76rem; font-
 
       <div class="callout info">
         <span class="tag">如果你的界面和截图不太一样</span>
-        <p>只要保证三件事：① 触发器是“通知”，App 是“信息”，筛选包含“验证码”；② 动作是“获取 URL 内容”，地址、令牌和 <code>text</code>=通知正文都正确；③ 已启用、锁定时允许运行和联网权限都打开。</p>
+        <p>只要保证三件事：① 触发器是“通知”，App 是“信息”，筛选包含“验证码”（或你为其他关键词另建的自动化）；② 动作是“获取 URL 内容”，地址、令牌和 <code>text</code>=通知正文都正确；③ 已启用、锁定时允许运行和联网权限都打开。</p>
       </div>
     </section>
 
@@ -770,7 +770,7 @@ summary .hint { margin-left: auto; color: var(--faint); font-size: .76rem; font-
         <span class="tag">测试时的 3 个注意</span>
         <ul class="tight">
           <li>必须等“信息”通知出现；手机锁屏时最可靠。正在看“信息”App 时可能不弹通知。</li>
-          <li>短信必须含“验证码”三个字；没有这个关键词的短信不会触发。</li>
+          <li>短信必须含“验证码”三个字；默认的自动化只筛选这个词。若短信只写 <code>code</code>、<code>OTP</code> 等，请看<a href="#other-keywords">其他关键词说明</a>。</li>
           <li>手机上可能显示“快捷指令正在运行自动化”，这是正常的；电脑收到才算成功。</li>
         </ul>
       </div>
@@ -844,9 +844,23 @@ summary .hint { margin-left: auto; color: var(--faint); font-size: .76rem; font-
         <li><strong>检查动作里的两个值。</strong>打开“获取 URL 内容”：URL 必须等于电脑“地址”；<code>token</code> 必须等于电脑“令牌”。如果电脑上点过换地址或重新生成令牌，这里也要更新。请求体选 JSON，<code>text</code> 选“通知 → 正文”。</li>
         <li><strong>检查权限。</strong>快捷指令 ⓘ → 隐私：锁定时允许运行要打开，<code>ntfy.sh</code> 访问要打开。第一次手动运行时，记得在弹出的提示里点“允许”。</li>
         <li><strong>检查是不是被系统暂停了。</strong>手机重启后需要解锁一次；低电量模式或专注模式可能让通知延迟；iOS 更新后要重新确认权限。</li>
-        <li><strong>检查短信内容。</strong>测试短信必须包含“验证码”三个字。如果你的平台发的是“动态码”“校验码”等，请在筛选条件里再加一条对应关键词。</li>
+        <li><strong>检查短信内容。</strong>测试短信必须包含“验证码”三个字（默认自动化只筛选这个词）。如果平台发的是 <code>code</code>、<code>OTP</code>、“动态码”“校验码”等，请按下面的<a href="#other-keywords">其他关键词说明</a>再建一条自动化。</li>
         <li><strong>还是不行？</strong>右键托盘图标 → 打开数据文件夹，查看 <code>bridge.log</code>。日志不含短信正文、验证码和令牌。求助时请附上 iPhone 系统版本、软件版本和日志最后一段，不要公开地址、令牌或真实验证码。</li>
       </ol>
+
+      <h3 id="other-keywords">短信只写 code / OTP / 校验码，也能收到吗？</h3>
+      <p>电脑端能识别 <code>code</code>、<code>verification code</code>、<code>OTP</code>、<code>passcode</code>、<code>2FA</code>，以及“校验码”“动态码”“安全码”等常见写法。但 iPhone 这边的筛选条件目前只写了“验证码”，所以<strong>只含其他关键词的短信不会触发</strong>。</p>
+      <div class="callout warn">
+        <span class="tag">为什么不能直接加一个“或”？</span>
+        <p>在 iOS 27 的通知自动化里，多条筛选条件需要<strong>同时满足</strong>，不是满足任意一条。所以不能在同一个自动化里同时写“信息 包含 验证码”和“信息 包含 code”。</p>
+      </div>
+      <p><strong>如果还要接收英文 code 短信：</strong>保留现在的“验证码”自动化不变，再按第 2 步新建一条自动化：</p>
+      <ol class="num-list">
+        <li>触发器同样选“通知”、App 选“信息”，筛选条件改成 <strong>信息 包含 code</strong>。</li>
+        <li>动作、地址、令牌、隐私权限和联网权限，与第一条自动化完全相同。</li>
+        <li>回到“自动化”列表，把新自动化打开。需要 <code>OTP</code> 短信时，再加一条筛选“信息 包含 OTP”的自动化。</li>
+      </ol>
+      <p class="small">同一条短信如果同时包含“验证码”和 <code>code</code>，两条自动化可能都运行；电脑会在 8 秒内忽略相同的验证码。另外，新筛选会把所有含 <code>code</code> 的短信通知发到中继（包括推广码短信）；电脑只复制真正的验证码，不会处理推广数字码。</p>
 
       <details>
         <summary>我想确认走的是中继，不是本机“手机连接”</summary>
@@ -951,7 +965,7 @@ summary .hint { margin-left: auto; color: var(--faint); font-size: .76rem; font-
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>验证码桥 v1.0.0 · 推荐中继模式 · 不保存短信正文</span>
+    <span>验证码桥 v1.0.1 · 推荐中继模式 · 不保存短信正文</span>
     <span><a href="https://github.com/Jayfu3/codebridge">GitHub</a> · <a href="#start">回到顶部 ↑</a></span>
   </div>
 </footer>

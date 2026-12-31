@@ -14,8 +14,8 @@
     <AssemblyTitle>验证码桥</AssemblyTitle>
     <Product>验证码桥</Product>
     <Description>把 iPhone 验证码自动复制到 Windows 剪贴板</Description>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.1</Version>
+    <FileVersion>1.0.1.0</FileVersion>
     <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationVisualStyles>true</ApplicationVisualStyles>
