@@ -31,7 +31,7 @@
     <EmbeddedResource Include="..\..\assets\app.ico" LogicalName="CodeBridge.app.ico" />
     <EmbeddedResource Include="..\..\docs\app-icon.png" LogicalName="CodeBridge.app-icon.png" />
     <EmbeddedResource Include="..\..\docs\guide.html" LogicalName="CodeBridge.guide.html" />
-    <EmbeddedResource Include="..\..\docs\images\guide-remote-*.jpg" LogicalName="CodeBridge.guide.images.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\docs\images\guide-*.jpg" LogicalName="CodeBridge.guide.images.%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\docs\import.html" LogicalName="CodeBridge.import.html" />
     <EmbeddedResource Include="..\..\docs\qrcode.min.js" LogicalName="CodeBridge.qrcode.js" />
     <EmbeddedResource Include="..\..\assets\shortcut\codebridge.shortcut" LogicalName="CodeBridge.shortcut" />

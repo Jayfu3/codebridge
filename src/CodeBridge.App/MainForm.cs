@@ -263,14 +263,14 @@ internal sealed class MainForm : Form
     {
         SuspendLayout();
 
-        // --- Card 1: values to copy into the iPhone shortcut -------------------
+        // --- Card 1: recommended relay values to copy into the iPhone automation
         _cardSetup = new CardPanel
         {
-            Location = new Point(24, 358),
+            Location = new Point(24, 176),
             Size = new Size(632, 200),
         };
 
-        _cardSetup.Controls.Add(MakeCardTitle("远程模式 · 通知触发器配置", 24, 14));
+        _cardSetup.Controls.Add(MakeCardTitle("远程中继 · 推荐（任意网络）", 24, 14));
 
         _regenerateButton = MakeSecondaryButton("重新生成令牌", ButtonGlyph.Refresh, new Point(370, 9), new Size(134, 32));
         _regenerateButton.Click += (_, _) => RegenerateToken();
@@ -304,14 +304,14 @@ internal sealed class MainForm : Form
         _copyTokenButton.Click += (_, _) => CopyTokenFromUi();
         _cardSetup.Controls.Add(_copyTokenButton);
 
-        // --- Card 2: what to build on the phone --------------------------------
+        // --- Card 2: fallback when the phone is next to the PC ---------------
         _cardTutorial = new CardPanel
         {
-            Location = new Point(24, 176),
+            Location = new Point(24, 388),
             Size = new Size(632, 170),
         };
 
-        _cardTutorial.Controls.Add(MakeCardTitle("手机连接 · 本机同步", 24, 14));
+        _cardTutorial.Controls.Add(MakeCardTitle("手机连接 · 备用（手机在电脑旁）", 24, 14));
 
         _phoneLinkButton = new RoundedButton
         {
@@ -417,12 +417,12 @@ internal sealed class MainForm : Form
         Controls.Add(_startupCheck);
         Controls.Add(privacyLabel);
 
-        _toolTip.SetToolTip(_copyUrlButton, "复制地址，粘贴到快捷指令的 URL 字段");
-        _toolTip.SetToolTip(_tokenField, "配对令牌：填到快捷指令 JSON 请求体的 token 字段");
+        _toolTip.SetToolTip(_copyUrlButton, "复制地址，粘贴到 iPhone 自动化的 URL 字段");
+        _toolTip.SetToolTip(_tokenField, "配对令牌：填到自动化 JSON 请求体的 token 字段");
         _toolTip.SetToolTip(_copyTokenButton, "复制令牌");
         _toolTip.SetToolTip(_switchAddressButton, "切换地址：云端中继（任意网络） / 局域网直连（同一 Wi-Fi 更快）");
-        _toolTip.SetToolTip(_regenerateButton, "生成新令牌。之后需要同步更新 iPhone 快捷指令");
-        _toolTip.SetToolTip(_tutorialButton, "查看“手机连接”本机同步和远程快捷指令的完整步骤");
+        _toolTip.SetToolTip(_regenerateButton, "生成新令牌。之后需要同步更新 iPhone 自动化");
+        _toolTip.SetToolTip(_tutorialButton, "查看图文教程：推荐的中继模式和备用手机连接方案");
         _toolTip.SetToolTip(_phoneLinkButton, "打开 Windows“手机连接”，保持电脑与 iPhone 的连接");
         _toolTip.SetToolTip(_startupCheck, "登录 Windows 后在后台自动运行验证码桥");
 
@@ -955,7 +955,7 @@ internal sealed class MainForm : Form
     {
         if (TrySetClipboard(_config.Token) && showBalloon)
         {
-            ShowBalloon("配对令牌已复制", "把它填进 iPhone 快捷指令的 token 字段");
+            ShowBalloon("配对令牌已复制", "把它填进 iPhone 自动化的 token 字段");
         }
     }
 
@@ -1210,6 +1210,19 @@ internal sealed class MainForm : Form
 
     private HeaderStatus GetHeaderStatus()
     {
+        var lan = LanAvailable;
+        if (_relayState == RelayConnectionState.Connected)
+        {
+            var text = _phoneLinkState == PhoneLinkState.Attached
+                ? "云端中继在线 · 手机连接已接入"
+                : lan ? "云端中继在线 · 局域网备用" : "云端中继在线";
+            return new HeaderStatus(
+                text,
+                Ui.GreenBright,
+                Ui.GreenSoft,
+                Ui.Hex("#0B6A35"));
+        }
+
         if (_phoneLinkState == PhoneLinkState.Attached)
         {
             return new HeaderStatus(
@@ -1219,15 +1232,8 @@ internal sealed class MainForm : Form
                 Ui.Hex("#0B6A35"));
         }
 
-        var lan = LanAvailable;
         switch (_relayState)
         {
-            case RelayConnectionState.Connected:
-                return new HeaderStatus(
-                    lan ? "云端中继在线 · 局域网备用" : "云端中继在线",
-                    Ui.GreenBright,
-                    Ui.GreenSoft,
-                    Ui.Hex("#0B6A35"));
             case RelayConnectionState.Connecting:
                 return new HeaderStatus(
                     lan ? "云端中继连接中 · 局域网可用" : "云端中继连接中…",
@@ -1249,6 +1255,12 @@ internal sealed class MainForm : Form
 
     private void UpdateTrayIconText()
     {
+        if (_relayState == RelayConnectionState.Connected)
+        {
+            _trayIcon.Text = "验证码桥 · 云端中继在线";
+            return;
+        }
+
         if (_phoneLinkState == PhoneLinkState.Attached)
         {
             _trayIcon.Text = "验证码桥 · 手机连接已接入";
@@ -1258,7 +1270,6 @@ internal sealed class MainForm : Form
         var lan = LanAvailable;
         var text = _relayState switch
         {
-            RelayConnectionState.Connected => "验证码桥 · 云端中继已连接",
             RelayConnectionState.Connecting => "验证码桥 · 云端中继连接中",
             RelayConnectionState.Reconnecting => "验证码桥 · 云端中继重连中",
             _ => lan ? "验证码桥 · 局域网直连" : "验证码桥 · 等待网络",
@@ -1302,7 +1313,7 @@ internal sealed class MainForm : Form
 
         var answer = MessageBox.Show(
             this,
-            "重新生成后，iPhone 快捷指令里的旧令牌会立即失效，需要换成新令牌。\n\n确定要重新生成吗？",
+            "重新生成后，iPhone 自动化里的旧令牌会立即失效，需要换成新令牌。\n\n确定要重新生成吗？",
             "重新生成配对令牌",
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Question,
@@ -1317,7 +1328,7 @@ internal sealed class MainForm : Form
         _server?.SetToken(_config.Token);
         _tokenField.SetValue(_config.Token);
         Log.Info("配对令牌已重新生成");
-        ShowBalloon("配对令牌已更新", "请在 iPhone 快捷指令里换成新令牌，否则验证码不会到达电脑。");
+        ShowBalloon("配对令牌已更新", "请在 iPhone 自动化里换成新令牌，否则验证码不会到达电脑。");
     }
 
     private void SwitchRelayServer(string baseUrl)
@@ -1335,7 +1346,7 @@ internal sealed class MainForm : Form
 
         var answer = MessageBox.Show(
             this,
-            $"切换到中继服务器：\n{normalized}\n\n中继主题会重新生成，旧地址立即失效。切换后需要把电脑界面上的新地址填回 iPhone 快捷指令。\n\n确定切换吗？",
+            $"切换到中继服务器：\n{normalized}\n\n中继主题会重新生成，旧地址立即失效。切换后需要把电脑界面上的新地址填回 iPhone 自动化。\n\n确定切换吗？",
             "切换云端中继",
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Question,
@@ -1354,7 +1365,7 @@ internal sealed class MainForm : Form
         RefreshAddresses(cycle: false);
         _choiceIndex = 0;
         UpdateAddressUi();
-        ShowBalloon("云端中继已切换", "请把界面上的新地址更新到 iPhone 快捷指令。");
+        ShowBalloon("云端中继已切换", "请把界面上的新地址更新到 iPhone 自动化。");
     }
 
     private void RotateRelayTopic()
@@ -1366,7 +1377,7 @@ internal sealed class MainForm : Form
 
         var answer = MessageBox.Show(
             this,
-            "换一个中继主题？\n\n旧地址立即失效，换好后需要把界面上的新地址填回 iPhone 快捷指令。\n\n确定更换吗？",
+            "换一个中继主题？\n\n旧地址立即失效，换好后需要把界面上的新地址填回 iPhone 自动化。\n\n确定更换吗？",
             "更换中继主题",
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Question,
@@ -1384,7 +1395,7 @@ internal sealed class MainForm : Form
         RefreshAddresses(cycle: false);
         _choiceIndex = 0;
         UpdateAddressUi();
-        ShowBalloon("中继主题已更新", "请把界面上的新地址更新到 iPhone 快捷指令。");
+        ShowBalloon("中继主题已更新", "请把界面上的新地址更新到 iPhone 自动化。");
     }
 
     private void OpenPhoneLink()

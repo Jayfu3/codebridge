@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>验证码桥 · 使用教程</title>
+<title>验证码桥 · 使用教程（推荐中继模式）</title>
 <style>
 :root {
   --navy: #08142f;
@@ -497,15 +497,14 @@ summary .hint { margin-left: auto; color: var(--faint); font-size: .76rem; font-
         </svg>
         <span class="name">验证码桥 <span class="en">CodeBridge</span></span>
       </div>
-      <p class="eyebrow">iPhone → Windows · 使用教程</p>
+      <p class="eyebrow">iPhone → Windows · 推荐中继模式</p>
       <h1>手机验证码<br><em>自动出现在电脑上</em></h1>
-      <p class="lede">iPhone 收到验证码短信后，电脑上的验证码桥会识别出验证码，<strong>直接写入剪贴板</strong>并弹出通知。推荐让 Windows“手机连接”把它同步到电脑；手机不在电脑旁时，才使用快捷指令 + 云端中继的远程模式。你只需要按一下 <kbd>Ctrl</kbd> + <kbd>V</kbd>，手机不用碰。</p>
+      <p class="lede">强烈推荐<strong>中继模式</strong>：一次配置，手机不在电脑旁边、甚至两台设备不在同一个网络，也能把验证码送到 Windows。照着本教程点几下即可，不需要编程，也不需要公网 IP。手机就在电脑旁边时，还可以用“手机连接”本机同步作为简单备用。你只需要按一下 <kbd>Ctrl</kbd> + <kbd>V</kbd>。</p>
       <ul class="chips" aria-label="工具特点">
-        <li>推荐：手机连接本机同步</li>
-        <li>远程模式：iOS 27 通知触发器</li>
-        <li>约 1 秒级送达</li>
+        <li>推荐：中继模式</li>
+        <li>手机不在身边也能用</li>
+        <li>一次配置，自动复制</li>
         <li>本机不留短信正文</li>
-        <li>远程模式有令牌校验</li>
       </ul>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -535,7 +534,7 @@ summary .hint { margin-left: auto; color: var(--faint); font-size: .76rem; font-
           <rect x="204" y="76" width="96" height="96" rx="28" fill="url(#heroCard)" stroke="rgba(255,255,255,.28)"/>
           <path d="M230 126 a14 14 0 0 1 6-26 a19 19 0 0 1 36 7 a12 12 0 0 1 2 23 h-44 z" fill="#bfd9ff"/>
           <path d="M252 112 l12 12 l22-25" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="252" y="192" text-anchor="middle" fill="#b8d3ff" font-family="Inter,Segoe UI,sans-serif" font-size="11" letter-spacing="1.5">CLOUD RELAY</text>
+          <text x="252" y="192" text-anchor="middle" fill="#b8d3ff" font-family="Inter,Segoe UI,sans-serif" font-size="11" letter-spacing="1.5">中继站</text>
         </g>
         <!-- dashed wire relay -> pc -->
         <path d="M304 124 C 342 124, 338 160, 382 160" fill="none" stroke="#8cb8ff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9"/>
@@ -560,8 +559,8 @@ summary .hint { margin-left: auto; color: var(--faint); font-size: .76rem; font-
           <text x="46" y="35" fill="#a9c4f1" font-family="Segoe UI,sans-serif" font-size="9.5">Ctrl + V 直接粘贴</text>
         </g>
         <!-- labels -->
-        <text x="170" y="188" fill="#9dbcf0" font-family="Segoe UI,sans-serif" font-size="10.5">HTTPS</text>
-        <text x="323" y="188" fill="#9dbcf0" font-family="Segoe UI,sans-serif" font-size="10.5">WSS</text>
+        <text x="170" y="188" fill="#9dbcf0" font-family="Segoe UI,sans-serif" font-size="10.5">网络</text>
+        <text x="323" y="188" fill="#9dbcf0" font-family="Segoe UI,sans-serif" font-size="10.5">自动取回</text>
       </svg>
     </div>
   </div>
@@ -570,495 +569,390 @@ summary .hint { margin-left: auto; color: var(--faint); font-size: .76rem; font-
 <nav class="toc" aria-label="本页目录">
   <div class="wrap">
     <span class="label">目录</span>
-    <a href="#phonelink">手机连接（推荐）</a>
-    <a href="#how">远程模式原理</a>
-    <a href="#prepare">电脑准备</a>
-    <a href="#iphone">远程模式配置</a>
-    <a href="#test">测试</a>
+    <a href="#start">开始</a>
+    <a href="#prepare">1 电脑准备</a>
+    <a href="#iphone">2 iPhone 设置</a>
+    <a href="#test">3 测试</a>
     <a href="#daily">日常使用</a>
-    <a href="#network">远程网络</a>
-    <a href="#faq">常见问题</a>
+    <a href="#local">备用：手机连接</a>
+    <a href="#faq">出问题怎么办</a>
     <a href="#security">安全与限制</a>
-    <a href="#uninstall">卸载</a>
+    <a href="#uninstall">更新与卸载</a>
   </div>
 </nav>
 
 <main class="wrap layout">
   <article>
 
-    <!-- ============================================================ PHONE LINK -->
-    <section class="panel" id="phonelink">
-      <p class="section-kicker">Recommended · Local</p>
-      <h2>推荐：用 Windows“手机连接”自动读取</h2>
-      <p>如果 iPhone 就在电脑旁边，不需要创建快捷指令，也不需要云端中继。让 Windows 自带的“手机连接”（Phone Link）与 iPhone 保持蓝牙连接，验证码桥会读取它同步到电脑的短信会话，识别并复制验证码。</p>
-
-      <div class="flow-strip" aria-label="本机同步流程">
-        <div class="flow-node">
-          <div class="ico">1</div>
-          <b>iPhone 收到短信</b>
-          <span>手机放在电脑附近，保持蓝牙连接。</span>
-        </div>
-        <div class="flow-node">
-          <div class="ico">2</div>
-          <b>“手机连接”同步短信</b>
-          <span>Windows 会自动收到这条短信的会话预览。</span>
-        </div>
-        <div class="flow-node">
-          <div class="ico">3</div>
-          <b>验证码桥识别并复制</b>
-          <span>自动提取验证码，写入剪贴板并弹出通知。</span>
-        </div>
-      </div>
-
-      <ol class="num-list">
-        <li><strong>打开 Windows“手机连接”</strong>，按提示连接 iPhone；首次使用可能需要蓝牙配对和登录同一个 Microsoft 账户。</li>
-        <li><strong>保持“手机连接”运行</strong>，与 iPhone 保持已连接状态。验证码桥会自动切到“手机连接”的“短信”页读取会话；窗口可以留在后台，不要退出。</li>
-        <li><strong>确认验证码桥顶部状态</strong>显示 <span class="pill">手机连接已接入 · 本地自动同步</span>。若显示的是其他状态，点窗口里的 <strong>打开手机连接</strong>，按提示连接后再等几秒。</li>
-        <li><strong>触发一条新的验证码短信</strong>。电脑端应自动复制；也可以按 <code>Ctrl</code> + <code>V</code> 直接粘贴。</li>
-      </ol>
+    <!-- ============================================================ START -->
+    <section class="panel" id="start">
+      <p class="section-kicker">Start here · 推荐方案</p>
+      <h2>推荐：中继模式（手机不在身边也能用）</h2>
+      <p>收到短信验证码后，这个工具会自动把数字放进电脑剪贴板。最推荐的是<strong>中继模式</strong>：手机用 4G/5G、电脑在另一个 Wi‑Fi，甚至手机在家、人在公司，也能用。</p>
+      <p>“中继”听起来复杂，其实就是一个<strong>临时中转站</strong>：iPhone 弹出“信息”通知后，会自动把通知里的验证码文字交给中继站；电脑主动去取回来，识别验证码并复制。你不需要解锁手机，也不需要点开短信。</p>
 
       <div class="callout info">
-        <span class="tag">本机同步的边界</span>
-        <p>这条路径要求手机在电脑附近、蓝牙保持连接，且“手机连接”正在运行；手机离开电脑或蓝牙断开后用不了。验证码桥读取的是“手机连接”显示的会话预览，通过 Windows 辅助功能接口完成，不保存短信正文。</p>
-        <p>“手机连接”显示的会话预览可能包含你自己发出的消息；验证码桥只会处理同时包含“验证码”等关键词和 4–8 位数字的内容。</p>
+        <span class="tag">中继安全吗？</span>
+        <p>手机发给中继、电脑从中继取回时，连接都有 HTTPS 加密，途中的 Wi‑Fi 或运营商看不到内容。但中继服务器（默认是 <code>ntfy.sh</code>）本身仍能看到验证码和令牌：这是“传输加密”，不是“端到端加密”。普通验证码通常够用；如果很在意，请不要把地址发给别人，并按本页<a href="#security">安全与限制</a>里的办法加强保护。</p>
       </div>
 
-      <div class="callout ok">
-        <span class="tag">手机不在电脑旁？</span>
-        <p>使用下面的<strong>远程模式</strong>：它走云端中继，手机用流量、电脑在另一个网络也可以。远程模式使用 iOS 27 的<strong>通知触发器</strong>（不是已经失效的“信息”触发器），需要在手机上按步骤配置一次。它依赖“信息”带来锁屏/横幅通知，所以手机锁屏、允许通知预览时最可靠；正在使用“信息”App 时系统可能不弹通知，这条通知路径也可能不触发。</p>
-      </div>
-    </section>
-
-    <!-- ============================================================ HOW -->
-    <section class="panel" id="how">
-      <p class="section-kicker">Remote mode · 云端中继</p>
-      <h2>远程模式怎么工作</h2>
-      <p>以下步骤只在手机不在电脑旁时使用。iPhone 不允许第三方 App 直接读取短信，所以远程模式使用 iPhone 自带的<strong>快捷指令（Shortcuts）</strong>：当“信息”App 的通知到达，且通知内容包含关键词（默认是“验证码”）时，系统自动运行一条快捷指令，把通知正文发到电脑；电脑上的“验证码桥”识别验证码、写入剪贴板并提示你。本机已用 iPhone 18 Pro Max / iOS 27.3 实测通过。</p>
-
-      <div class="flow-strip" aria-label="验证码流向">
+      <div class="flow-strip" aria-label="中继模式流程">
         <div class="flow-node">
           <div class="ico">1</div>
           <b>“信息”通知到达</b>
-          <span>手机锁屏或弹出短信通知时，通知触发器会收到“信息”App 的通知。</span>
+          <span>短信出现时，手机锁屏或弹出通知。</span>
         </div>
         <div class="flow-node">
           <div class="ico">2</div>
-          <b>云端中继转交</b>
-          <span>手机通过 HTTPS 发出；电脑提前建立的出站 WSS 长连接立即收到。</span>
+          <b>自动发给中继</b>
+          <span>只有通知内容包含“验证码”才会转发。</span>
         </div>
         <div class="flow-node">
           <div class="ico">3</div>
-          <b>电脑识别并复制</b>
-          <span>校验令牌、提取验证码、写入剪贴板，弹出 Windows 通知。</span>
+          <b>电脑取回并复制</b>
+          <span>自动识别验证码、写入剪贴板并弹通知。</span>
         </div>
       </div>
 
-      <div class="callout info">
-        <span class="tag">为什么远程模式走云端中继？</span>
-        <p>只有这样才能在<strong>手机用流量、电脑在另一个 Wi-Fi、公共网络、没有公网 IP</strong> 的情况下工作。电脑只主动向外建立连接，所以不需要端口映射，也不需要 Windows 防火墙放行。手机和电脑只要都能上网并访问选中的中继服务器即可。</p>
-        <p>同一 Wi-Fi 下，你还可以在电脑界面点“换地址”切到<strong>局域网直连</strong>地址，延迟更低；它不依赖任何第三方服务，但要求两台设备在同一局域网，并允许 Windows 防火墙。</p>
+      <div class="callout ok">
+        <span class="tag">总共三步，只需配置一次</span>
+        <p>先在电脑上找到“地址”和“令牌”，再在 iPhone 上新建一条自动化，最后锁屏发一条测试短信。以后每次收到含“验证码”的短信通知，全自动完成。</p>
       </div>
 
-      <div class="two-col">
-        <div class="mini">
-          <b>发送的内容</b>
-          <p>通知内容包含“验证码”时才会发出。内容是一段 JSON：通知正文和令牌，不发送通知的其他字段。电脑只把识别出的验证码保留在内存里。</p>
-        </div>
-        <div class="mini">
-          <b>多久能到</b>
-          <p>云端中继实测通常约 <strong>1 秒级</strong>（取决于网络与中继线路）；同一 Wi-Fi 的局域网直连通常在一瞬间完成。两者都不需要你操作手机。</p>
-        </div>
+      <h3>开始前，请确认这 4 件事</h3>
+      <ol class="num-list">
+        <li><strong>iPhone 是 iOS 27</strong>。打开“设置 → 通用 → 关于本机”查看“iOS 版本”。</li>
+        <li><strong>Windows 电脑能上网</strong>，并已下载、打开 <code>验证码桥.exe</code>。</li>
+        <li><strong>iPhone 的“信息”通知开着</strong>：设置 → 通知 → 信息 → 允许通知；锁屏显示和显示预览也打开。</li>
+        <li><strong>留出约 10 分钟</strong>，期间 iPhone 和电脑都在手边。</li>
+      </ol>
+
+      <div class="callout warn">
+        <span class="tag">如果你用的是 iOS 26 或更早</span>
+        <p>这些系统没有这里用到的“通知”触发器。方便的话请升级到 iOS 27；暂时不能升级时，请使用后面的<a href="#local">备用方案：手机连接</a>（手机需要在电脑旁边）。</p>
+      </div>
+
+      <h3>先弄懂 5 个词</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>词</th><th>在这里是什么意思</th></tr></thead>
+          <tbody>
+            <tr><td><strong>中继</strong></td><td>一台临时帮你传话的中转服务器。默认使用公共的 <code>ntfy.sh</code>，不用注册账号。</td></tr>
+            <tr><td><strong>地址</strong></td><td>电脑窗口“地址”里的那串链接，像取件柜的门牌号。不要发给别人。</td></tr>
+            <tr><td><strong>令牌</strong></td><td>电脑随机生成的一串暗号，用来确认消息确实来自你。它和地址一样需要保密。</td></tr>
+            <tr><td><strong>通知触发器</strong></td><td>iPhone“快捷指令”里的一条自动规则：“当‘信息’出现通知时，就执行后面的动作。”我们要选<strong>通知</strong>，不是“信息”。</td></tr>
+            <tr><td><strong>JSON</strong></td><td>手机和电脑约好的消息格式。界面里点一下 <code>JSON</code> 就行，不用自己写代码。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout danger">
+        <span class="tag">请一定选“通知”触发器</span>
+        <p>旧版教程用的“信息”触发器，在当前 iOS 27.3 上实测不会触发。请按本教程使用“通知”触发器；旧的那个自动化可以关闭或删除。</p>
       </div>
     </section>
 
     <!-- ============================================================ PREPARE -->
     <section class="panel" id="prepare">
-      <p class="section-kicker">Step 1 · Windows · 远程模式</p>
-      <h2><span class="step">1</span> 在电脑上准备（远程模式）</h2>
-      <div class="callout ok">
-        <span class="tag">只用“手机连接”？</span>
-        <p>如果验证码桥顶部显示 <span class="pill">手机连接已接入 · 本地自动同步</span>，说明本机同步已经就绪，可以跳过下面的远程模式配置，直接看“测试”一节。下面的步骤只用于手机不在电脑旁边的情况。</p>
-      </div>
+      <p class="section-kicker">Step 1 · Windows</p>
+      <h2><span class="step">1</span> 打开电脑上的验证码桥</h2>
+      <p>先准备电脑端。下一步要在手机里填写电脑显示的“地址”和“令牌”。</p>
+
       <ol class="num-list">
-        <li><strong>运行 <code>验证码桥.exe</code></strong>。它是绿色单文件程序，不需要安装。若 Windows 提示“已保护你的电脑”，点“更多信息 → 仍要运行”。</li>
-        <li><strong>确认顶部状态</strong>是 <span class="pill">手机连接已接入 · 本地自动同步</span>（本机同步），或 <span class="pill">云端中继在线</span>（远程模式）。两者都没有时，先点“打开手机连接”或检查网络。</li>
-        <li><strong>处理 Windows 防火墙提示</strong>（如果出现）。只使用云端中继的话，可以直接取消或关闭提示；想让同一 Wi-Fi 下的局域网直连作为备用，就勾选“专用网络”并允许访问。</li>
-        <li><strong>推荐勾选底部的“登录 Windows 时自动启动”</strong>。这样重启电脑后，验证码桥会在托盘里自动运行。关闭主窗口只会隐藏到系统托盘，不会退出；要退出请右键托盘图标。</li>
+        <li>双击 <code>验证码桥.exe</code>。如果 Windows 弹出蓝色提示，点“更多信息 → 仍要运行”。</li>
+        <li>看窗口顶部状态。出现 <span class="pill">云端中继在线</span> 就可以继续。如果没有，先确认电脑能上网，等几秒，或重开软件。</li>
+        <li>找到窗口最上面的<strong>远程中继 · 推荐（任意网络）</strong>卡片，下面会用到“地址”和“令牌”。<strong>不用同时复制两个值</strong>：填到手机哪一项，再从电脑复制哪一项，免得剪贴板被覆盖。</li>
+        <li>保持验证码桥运行。点右上角 × 只是缩到托盘，不会退出；右键托盘图标可以退出。</li>
       </ol>
 
-      <div class="fluent-mock" aria-label="验证码桥窗口示意">
-        <div class="fm-title">
-          <span class="fm-icon">✓</span><b>验证码桥</b>
-          <span class="fm-caption">— &nbsp; ✕</span>
-        </div>
-        <div class="fm-body">
-          <div class="fm-hero">
-            <span class="fm-logo">✓</span>
-            <div class="fm-herotext">
-              <b>验证码桥</b>
-              <span>iPhone 短信验证码，自动复制到这台电脑</span>
-              <span class="fm-herochip"><i></i> 手机连接已接入 · 本地自动同步</span>
-            </div>
-            <span class="fm-flow">iPhone → PC</span>
-          </div>
-          <div class="fm-card">
-            <div class="fm-cardhead">
-              <b>手机连接 · 本机同步</b>
-              <span class="fm-actions"><span class="fm-btn">打开手机连接</span><span class="fm-btn">▤ 查看教程</span></span>
-            </div>
-            <div class="fm-step"><b>1</b> 打开电脑“手机连接”，保持和 iPhone 已连接</div>
-            <div class="fm-step"><b>2</b> 收到新短信后，验证码桥会自动读取</div>
-            <div class="fm-step"><b>3</b> 验证码自动复制，直接按 Ctrl+V 粘贴</div>
-          </div>
-          <div class="fm-card">
-            <div class="fm-cardhead">
-              <b>远程模式 · 通知触发器配置</b>
-              <span class="fm-actions"><span class="fm-btn">↻ 重新生成令牌</span><span class="fm-btn">⇄ 换地址</span></span>
-            </div>
-            <div class="fm-label">地址</div>
-            <div class="fm-fieldrow"><code>https://ntfy.sh/cb0123456789abcdef01234567</code><span class="fm-btn fm-primary">▣ 复制</span></div>
-            <div class="fm-label">令牌</div>
-            <div class="fm-fieldrow"><code>YOUR-PAIRING-TOKEN-HERE-32CHARS</code><span class="fm-btn fm-primary">▣ 复制</span></div>
-          </div>
-        </div>
-      </div>
-      <p class="small">示意图中的地址和令牌只是示例。请始终从你自己的电脑窗口里点“复制”获取真实值。</p>
+      <figure class="shot wide">
+        <a href="images/guide-app-ui.jpg" target="_blank" rel="noopener"><img src="images/guide-app-ui.jpg" alt="验证码桥窗口：最上面是远程中继推荐卡片，下面是备用的手机连接方案" loading="lazy"></a>
+        <figcaption><b>电脑窗口示意：</b>顶部显示“云端中继在线”；“远程中继 · 推荐”卡片里有地址和令牌。截图里的地址和令牌是占位符，实际以你的窗口为准。</figcaption>
+      </figure>
 
-      <div class="callout">
-        <span class="tag">两个值</span>
-        <p><strong>地址</strong>：告诉远程自动化把通知发到哪里。默认是云端中继地址，以 <code>https://</code> 开头；点“换地址”可以切到同一 Wi-Fi 的 <code>http://192.168.x.x:8765/otp</code>。界面上显示哪个，自动化里就要填哪个。</p>
-        <p><strong>令牌</strong>：一段随机密钥，电脑用它拒绝伪造消息。地址和令牌都需要保密，不要截图发给别人。</p>
+      <div class="callout info">
+        <span class="tag">地址和令牌分别填在哪里？</span>
+        <p><strong>地址</strong>＝发到哪里。填进 iPhone 自动化的“获取 URL 内容”里的 <strong>URL</strong> 一栏。<br><strong>令牌</strong>＝暗号。填进同一个动作里名为 <code>token</code> 的字段。两个值都要和电脑上的一致。</p>
+        <p>如果以后在电脑上点了“换地址”或“重新生成令牌”，旧值会失效，需要把新值重新填进 iPhone 自动化。</p>
       </div>
     </section>
 
     <!-- ============================================================ IPHONE -->
     <section class="panel" id="iphone">
-      <p class="section-kicker">Step 2 · iPhone · 远程模式</p>
-      <h2><span class="step">2</span> 配置远程模式：通知触发器 + 获取 URL 内容</h2>
-      <p class="sub">这条路径已在 iPhone 18 Pro Max / iOS 27.3 上实测通过。关键是使用新的<strong>“通知”触发器</strong>，而不是此前失效的“信息”触发器。只需要在手机上配置一次。</p>
+      <p class="section-kicker">Step 2 · iPhone</p>
+      <h2><span class="step">2</span> 在 iPhone 上设置一次自动转发</h2>
+      <p>只需设置一次。下面的截图来自 iOS 27.3 真机，小版本不同可能略有差异，认准几个关键名称即可。截图里的地址和令牌已打码。</p>
 
-      <div class="callout danger">
-        <span class="tag">不要用“信息”触发器</span>
-        <p>当前 iOS 27.3 上，“收到包含关键词的信息”触发器在实测中没有稳定触发。请按下面的“通知”触发器步骤配置；旧的“信息”自动化可以关闭或删除。</p>
-      </div>
-
-      <h3>2.1 先确认通知可用</h3>
-      <ul class="steps">
-        <li>打开“设置 → 通知 → 信息”，确认允许通知、锁屏显示和预览已开启。远程模式依赖“信息”App 的通知到达。</li>
-        <li>测试时把 iPhone <strong>锁屏</strong>，并且不要打开“信息”。手机正在显示“信息”会话时，系统可能不会弹出通知，通知触发器也就收不到内容。</li>
-        <li>专注模式或通知摘要可能延后通知；若自动化没有反应，先检查这些设置。</li>
+      <h3>2.1 先确认通知会弹出来</h3>
+      <ul class="tight">
+        <li>打开“设置 → 通知 → 信息”，打开<strong>允许通知</strong>、<strong>锁屏</strong>和<strong>显示预览</strong>。</li>
+        <li>测试时请把手机<strong>锁屏</strong>，不要打开“信息”App。专注模式（勿扰）也可能挡住通知，测试时先关闭。</li>
       </ul>
 
-      <h3>2.2 新建“通知”自动化</h3>
+      <h3>2.2 新建一个“通知”触发器</h3>
       <ol class="num-list">
-        <li>打开“快捷指令 → 资料库 → 自动化”，点右下角的 <strong>＋</strong>。</li>
-        <li>在操作列表中找到“App”分组里的<strong>通知</strong>触发器，点击它。</li>
-        <li>把蓝色的 <strong>App</strong> 设为 <strong>信息</strong>；再添加筛选条件：<strong>信息 包含 验证码</strong>。这样只有含验证码的短信通知会触发。</li>
-        <li>在新建的快捷指令中添加动作 <strong>获取 URL 内容</strong>，然后按下表填写：</li>
+        <li>打开 iPhone 的<strong>快捷指令</strong>App，进入“自动化”，点下方的 <strong>＋</strong>。</li>
+        <li>在触发器列表里向下找到 <strong>App</strong> 分组，点<strong>通知</strong>（红色铃铛图标）。<strong>不要点“信息”</strong>。</li>
       </ol>
 
-      <p class="shot-note">以下为 iPhone / iOS 27.3 实机截图。点击图片可查看大图；截图里的地址主题和令牌已打码。</p>
       <div class="shot-grid">
         <figure class="shot">
-          <a href="images/guide-remote-01-trigger.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-01-trigger.jpg" alt="触发器列表中的“通知”选项" loading="lazy"></a>
-          <figcaption><b>① 选触发器：</b>在触发器列表的 App 分组中找到<strong>通知</strong>，点击它。</figcaption>
+          <a href="images/guide-remote-01-trigger.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-01-trigger.jpg" alt="触发器列表中的通知选项" loading="lazy"></a>
+          <figcaption><b>图 1 · 选择“通知”触发器：</b>在列表的 App 分组里，找到红色铃铛的“通知”。</figcaption>
         </figure>
         <figure class="shot">
-          <a href="images/guide-remote-02-filter.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-02-filter.jpg" alt="通知触发器的 App 设为信息，筛选包含验证码" loading="lazy"></a>
-          <figcaption><b>② 设置 App 与筛选：</b>App 选<strong>信息</strong>，添加筛选条件<strong>信息 包含 验证码</strong>，并确认“已启用”打开。</figcaption>
+          <a href="images/guide-remote-02-filter.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-02-filter.jpg" alt="通知触发器设置：App 是信息，筛选条件是信息包含验证码" loading="lazy"></a>
+          <figcaption><b>图 2 · 设置 App 与筛选：</b>App 选“信息”，添加筛选条件“信息 包含 验证码”；确认“已启用”打开。</figcaption>
         </figure>
       </div>
 
-      <table>
-        <thead><tr><th>设置</th><th>值</th></tr></thead>
-        <tbody>
-          <tr><td>URL</td><td>电脑窗口“地址”一栏的完整内容（点“复制”粘贴，通常是 <code>https://ntfy.sh/cb…</code>）</td></tr>
-          <tr><td>方法</td><td><code>POST</code></td></tr>
-          <tr><td>请求体</td><td><code>JSON</code>，添加两个文本字段：</td></tr>
-          <tr><td>字段 <code>text</code></td><td>点“选择变量”，选<strong>通知 → 正文</strong></td></tr>
-          <tr><td>字段 <code>token</code></td><td>粘贴电脑窗口“令牌”一栏的完整内容</td></tr>
-        </tbody>
-      </table>
+      <ol class="num-list" start="3">
+        <li>把蓝色 App 改成<strong>信息</strong>。点“添加筛选条件”，依次选 <strong>信息 / 包含</strong>，输入 <strong>验证码</strong>。看到 <strong>信息 包含 验证码</strong> 就对了。</li>
+        <li>在当前的自动化编辑页，点“添加操作”，搜索<strong>获取 URL 内容</strong>并选择它。</li>
+        <li>按下表填写动作。</li>
+      </ol>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>位置</th><th>怎么填</th></tr></thead>
+          <tbody>
+            <tr><td><strong>URL</strong></td><td>点输入框。回电脑窗口点“地址”右边的<strong>复制</strong>，再回手机输入框粘贴。</td></tr>
+            <tr><td><strong>方法</strong></td><td>点一下，选择 <code>POST</code>。</td></tr>
+            <tr><td><strong>请求体</strong></td><td>点一下，选择 <code>JSON</code>。</td></tr>
+            <tr><td><strong>字段 <code>text</code></strong></td><td>点“添加新字段”→ 选“文本”。在左边的“键”里输入 <code>text</code>；点右边的值，选择“选择变量”→“通知”→“正文”。</td></tr>
+            <tr><td><strong>字段 <code>token</code></strong></td><td>再点“添加新字段”→ 选“文本”。键写 <code>token</code>；回电脑点“令牌”右边的<strong>复制</strong>，再回手机粘贴到值里。</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <figure class="shot wide">
-        <a href="images/guide-remote-03-action.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-03-action.jpg" alt="获取 URL 内容动作的 POST、JSON 和 text、token 字段设置" loading="lazy"></a>
-        <figcaption><b>③ 动作设置：</b>在“获取 URL 内容”里粘贴电脑显示的地址与令牌；方法选 <code>POST</code>，请求体选 <code>JSON</code>；字段 <code>text</code> 选“通知 → 正文”，字段 <code>token</code> 填令牌。图中的地址主题和令牌已打码。</figcaption>
+        <a href="images/guide-remote-03-action.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-03-action.jpg" alt="获取 URL 内容动作：POST、JSON，text 字段选择通知正文，token 字段填写令牌" loading="lazy"></a>
+        <figcaption><b>图 3 · 动作设置：</b>“获取 URL 内容”里，方法选 <code>POST</code>，请求体选 <code>JSON</code>；字段 <code>text</code> 的值是“正文”，字段 <code>token</code> 的值是电脑上的令牌。图中的中继主题和令牌已打码。</figcaption>
       </figure>
 
-      <ol class="num-list" start="5">
-        <li>展开触发器设置，确认 <strong>已启用</strong> 打开；如果显示“运行前确认”，保持关闭。点击快捷指令详情（ⓘ）→ 隐私，打开 <strong>锁定时允许运行</strong>。</li>
-        <li>回到快捷指令编辑器，点右下角 <strong>▶</strong> 手动运行一次。首次会问是否允许“获取 URL 内容”连接 <code>ntfy.sh</code>，选择允许。</li>
-        <li>回到“自动化”列表，确认这条自动化的总开关是打开状态。</li>
+      <ol class="num-list" start="6">
+        <li>展开触发器设置，确认 <strong>已启用</strong> 是绿色；其他开关保持默认。</li>
+        <li>点快捷指令的 ⓘ → <strong>隐私</strong>，打开<strong>锁定时允许运行</strong>。</li>
+        <li>点右下角的 <strong>▶</strong> 手动运行一次。第一次会问是否允许“获取 URL 内容”连接 <code>ntfy.sh</code>，点<strong>允许</strong>。这次手动运行只是授权，不会出现验证码，属于正常。</li>
+        <li>回到“自动化”列表，确认<strong>我收到信息的通知时</strong>的总开关是绿色。</li>
       </ol>
 
       <div class="shot-grid">
         <figure class="shot">
-          <a href="images/guide-remote-04-privacy.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-04-privacy.jpg" alt="隐私页中打开锁定时允许运行和 ntfy.sh 访问" loading="lazy"></a>
-          <figcaption><b>④ 隐私与锁屏：</b>在快捷指令详情（ⓘ）→ 隐私中，打开<strong>锁定时允许运行</strong>，并允许访问 <code>ntfy.sh</code>。</figcaption>
+          <a href="images/guide-remote-04-privacy.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-04-privacy.jpg" alt="快捷指令隐私设置：打开锁定时允许运行，并允许访问 ntfy.sh" loading="lazy"></a>
+          <figcaption><b>图 4 · 隐私：</b>打开“锁定时允许运行”，并允许访问 <code>ntfy.sh</code>。</figcaption>
         </figure>
         <figure class="shot">
-          <a href="images/guide-remote-05-automation.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-05-automation.jpg" alt="自动化列表中通知触发器自动化为开启状态" loading="lazy"></a>
-          <figcaption><b>⑤ 打开自动化：</b>回到“自动化”列表，确认<strong>我收到信息的通知时</strong>这条打开的开关是绿色；旧的“信息”自动化关闭即可。</figcaption>
+          <a href="images/guide-remote-05-automation.jpg" target="_blank" rel="noopener"><img src="images/guide-remote-05-automation.jpg" alt="自动化列表中通知触发器自动化开关为绿色" loading="lazy"></a>
+          <figcaption><b>图 5 · 总开关：</b>回到“自动化”列表，确认“我收到信息的通知时”是绿色；旧的“信息”自动化关闭即可。</figcaption>
         </figure>
       </div>
 
-      <div class="callout warn">
-        <span class="tag">测试与限制</span>
-        <p>把 iPhone 锁屏，用另一台设备触发一条包含“验证码”的新短信（或让朋友发一条）。“信息”通知到达后，电脑日志应出现“云端中继收到验证码”。通知触发器要求 iOS 27；它依赖通知到达，所以通知被关闭、专注模式拦截或正打开“信息”App 时可能不工作。</p>
+      <div class="callout info">
+        <span class="tag">如果你的界面和截图不太一样</span>
+        <p>只要保证三件事：① 触发器是“通知”，App 是“信息”，筛选包含“验证码”；② 动作是“获取 URL 内容”，地址、令牌和 <code>text</code>=通知正文都正确；③ 已启用、锁定时允许运行和联网权限都打开。</p>
       </div>
     </section>
 
     <!-- ============================================================ TEST -->
     <section class="panel" id="test">
-      <p class="section-kicker">Step 3 · Verify</p>
-      <h2><span class="step">3</span> 发一条真实短信测试</h2>
+      <p class="section-kicker">Step 3 · 测试</p>
+      <h2><span class="step">3</span> 锁屏发一条测试短信</h2>
       <ol class="num-list">
-        <li>保持电脑上的验证码桥正在运行（窗口开着或缩在托盘都可以）。</li>
-        <li>用另一部手机给这台 iPhone 发一条短信，内容例如：<br><code>测试验证码 482913</code>。<br>注意必须包含自动化条件里的关键词“验证码”。使用本机“手机连接”时，手机锁屏或亮屏都可以；使用远程通知触发器时，请先<strong>锁屏</strong>并保持“信息”App 不在前台。请用真实短信发送。</li>
-        <li>正常情况下，1–3 秒内你会看到：
-          <ul class="tight">
-            <li>Windows 右下角通知：<strong>“验证码已复制 · 482913”</strong>；</li>
-            <li>电脑剪贴板已经是 <code>482913</code>，打开任意输入框按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 即可粘贴；</li>
-            <li>验证码桥的“最近验证码”里出现这一条。</li>
-            <li>远程模式还可能看到一条“快捷指令正在运行自动化”的系统提示；本机“手机连接”模式不经过快捷指令，不会有这条。</li>
-          </ul>
-        </li>
+        <li>让电脑上的验证码桥保持运行。</li>
+        <li>把 iPhone <strong>锁屏</strong>，不要解锁，也不要打开“信息”。</li>
+        <li>用另一部手机（或请朋友）给这台 iPhone 发一条短信，内容里要有“验证码”三个字，例如：<code>测试验证码 482913</code>。看到通知后也不用点开。</li>
+        <li>等几秒：电脑右下角应弹出<strong>验证码已复制 · 482913</strong>；窗口“最近验证码”里也会出现它。</li>
+        <li>在电脑的任意输入框按 <kbd>Ctrl</kbd>+<kbd>V</kbd>，可以粘贴出 <code>482913</code>。</li>
       </ol>
 
-      <div class="callout info">
-        <span class="tag">在 iPhone 上手动点“运行”会发生什么？</span>
-        <p>手动运行没有收到短信这个事件，因此请求里不会带上 <code>text</code>。中继服务器仍会返回一段成功 JSON（可能包含 <code>id</code>、<code>event: "message"</code>），电脑会忽略它，因为其中没有验证码。这是正常的；“手动运行有返回”不等于“配置完全正确”，请以真实短信收到并在电脑上看到验证码为准。</p>
-      </div>
-
       <div class="callout warn">
-        <span class="tag">没有反应？先做这三件事</span>
-        <p><strong>本机：</strong>电脑顶部是否显示“手机连接已接入 · 本地自动同步”，Windows“手机连接”是否仍与 iPhone 连接。<strong>远程：</strong>电脑顶部是否为“云端中继在线”；自动化里填写的地址和令牌是否与电脑一致；触发条件是否为“信息包含验证码”；测试时 iPhone 是否锁屏并真正弹出的“信息”通知。完整排查见 <a href="#faq">常见问题</a>。</p>
+        <span class="tag">测试时的 3 个注意</span>
+        <ul class="tight">
+          <li>必须等“信息”通知出现；手机锁屏时最可靠。正在看“信息”App 时可能不弹通知。</li>
+          <li>短信必须含“验证码”三个字；没有这个关键词的短信不会触发。</li>
+          <li>手机上可能显示“快捷指令正在运行自动化”，这是正常的；电脑收到才算成功。</li>
+        </ul>
       </div>
 
-      <details>
-        <summary>iPhone 每次都会显示“正在运行自动化”，能关掉吗？ <span class="hint">与“无感”有关的说明</span></summary>
-        <div class="details-body">
-          <p>远程通知触发器运行时，iOS 可能显示一条系统提示，这是系统行为；请<strong>不要</strong>因此关闭“快捷指令”通知。锁屏上的短暂提示不会阻止电脑收到验证码。想减少打扰，可以在专注模式里静音快捷指令通知；改动后请再发一条短信验证是否仍能送达。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>iPhone 锁屏或重启后还能自动运行吗？</summary>
-        <div class="details-body">
-          <p>自动化总开关和触发器“已启用”都打开时，锁屏通常可以运行；如果系统提供“锁定时允许运行”，请确认打开。重启后、首次解锁之前不保证；解锁一次后恢复。低电量模式、部分专注模式或系统更新后，自动化可能延迟或失效；如果验证码长时间不来，按“常见问题”检查通知、自动化开关。不要把完全“无人值守”作为对时间敏感操作的唯一保障。</p>
-        </div>
-      </details>
+      <p>没有反应？请看下面的<a href="#faq">出问题怎么办</a>。</p>
     </section>
 
     <!-- ============================================================ DAILY -->
     <section class="panel" id="daily">
       <p class="section-kicker">Everyday use</p>
-      <h2><span class="step">4</span> 日常使用</h2>
-      <div class="two-col">
-        <div class="mini">
-          <b>只按 Ctrl+V</b>
-          <p>验证码到达后已经在剪贴板里。直接粘贴，不需要在托盘或历史里找。电脑通知会显示验证码来源；使用直接请求的备用方式时可以填 sender。</p>
-        </div>
-        <div class="mini">
-          <b>Ctrl+Alt+O 直接输入</b>
-          <p>把光标放进要填写验证码的输入框，按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>，验证码桥会把最近 5 分钟内的验证码直接敲进当前窗口。对管理员权限窗口可能无效。</p>
-        </div>
-      </div>
-      <div class="quick-actions">
-        <div><b>“最近验证码”</b> 显示最近 3 条，点击任意一条可再次复制。它们只保存在内存里，退出程序即消失。</div>
-        <div><b>托盘菜单</b> 右键任务栏里的验证码桥图标：可复制最近验证码、复制当前地址/令牌、切换云端中继线路、重新生成令牌、更换中继主题、打开教程、退出。</div>
-        <div><b>关闭窗口 ≠ 退出</b> 点右上角 × 只是隐藏到托盘；验证码仍会到达。要彻底退出，右键托盘图标 → “退出验证码桥”。</div>
-        <div><b>电脑必须在线</b> 电脑关机/睡眠期间，中继可能暂存消息，但重新上线后只处理 5 分钟内的短信；太旧的验证码会被忽略，避免误粘贴过期验证码。</div>
-      </div>
-      <div class="kbd-row"><kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴已自动复制的验证码；<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> 直接输入最近验证码。</div>
-      <p class="small">验证码历史只在内存中。注意 Windows 剪贴板历史（<kbd>Win</kbd>+<kbd>V</kbd>）或云剪贴板可能另行保存你复制过的验证码；如果你在意，请在系统设置里关闭剪贴板历史/跨设备同步。</p>
+      <h2>以后每次怎么用</h2>
+      <p>配置完成后，日常几乎不用再碰手机：</p>
+      <ul class="tight">
+        <li>电脑保持开机，验证码桥在托盘运行。手机在哪里都可以，只要能联网、能弹出“信息”通知。</li>
+        <li>收到含“验证码”的短信通知后，数字会自动进入剪贴板。直接按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴；或按 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>，让程序把最近验证码输入当前窗口。</li>
+        <li>窗口“最近验证码”会保留最近 3 条，方便手动复制。它们只存在内存里，程序退出就清空。</li>
+        <li>电脑关机或程序退出期间不会补收旧通知。下次使用前请先确认程序在运行，再用新短信测试。</li>
+        <li>换电脑或重装软件后，需要用新电脑显示的地址和令牌更新 iPhone 自动化。只换手机或重装手机系统，则需要重新设置一次自动化。</li>
+      </ul>
     </section>
 
-    <!-- ============================================================ NETWORK -->
-    <section class="panel" id="network">
-      <p class="section-kicker">Any network</p>
-      <h2>任意网络 / 云端中继怎么用</h2>
-      <p>“地址”一栏是当前准备写进快捷指令的地址。点右侧的 <strong>“换地址”</strong> 会在<strong>云端中继</strong>和检测到的<strong>局域网直连</strong>地址之间循环。它们使用同一个令牌。</p>
+    <!-- ============================================================ LOCAL -->
+    <section class="panel" id="local">
+      <p class="section-kicker">Backup · 手机在电脑旁</p>
+      <h2>备用方案：手机连接（不需要设自动化）</h2>
+      <p>如果 iPhone 就在电脑旁边，或者你不想配置上面的自动化，可以使用 Windows 自带的<strong>手机连接（Phone Link）</strong>。手机通过蓝牙与电脑连接后，验证码桥会读取已经同步到电脑的短信，并自动复制验证码。全程不需要在手机上操作。</p>
 
-      <div class="table-wrap">
-        <table>
-          <tr><th>方式</th><th>适用场景与要求</th><th>大致延迟</th></tr>
-          <tr><td><strong>云端中继</strong><br><span class="small">默认，地址以 https:// 开头</span></td><td>手机在流量、别的 Wi-Fi、公司/学校网络等任何能上网的环境。只要求手机和电脑都能访问所选的中继服务器；不需要同一 Wi-Fi、公网 IP、端口映射。</td><td>约 1 秒级<br><span class="small">取决于网络和中继</span></td></tr>
-          <tr><td><strong>局域网直连</strong><br><span class="small">地址形如 http://192.168.x.x:8765/otp</span></td><td>iPhone 与电脑在同一个 Wi-Fi，且允许 Windows 防火墙的专用网络入站。没有互联网也能用，不经过第三方。可在 iPhone Safari 打开 <code>http://电脑IP:8765/health</code> 检查连通性。</td><td>通常一瞬间<br><span class="small">受 Wi-Fi 与防火墙影响</span></td></tr>
-          <tr><td><strong>Tailscale 直连</strong><br><span class="small">进阶备用</span></td><td>两台设备都安装 Tailscale 并登录后，电脑上会出现 100.x 的地址；在“换地址”里切到它，再把该 <code>http://100.x.x.x:8765/otp</code> 填入快捷指令。数据走加密隧道，适合公共中继在你的网络中都不可用的情况。</td><td>取决于线路<br><span class="small">通常较低</span></td></tr>
-        </table>
+      <div class="flow-strip" aria-label="手机连接流程">
+        <div class="flow-node">
+          <div class="ico">1</div>
+          <b>iPhone 收到短信</b>
+          <span>手机放在电脑附近，蓝牙保持连接。</span>
+        </div>
+        <div class="flow-node">
+          <div class="ico">2</div>
+          <b>“手机连接”同步到电脑</b>
+          <span>Windows 会收到这条短信的会话预览。</span>
+        </div>
+        <div class="flow-node">
+          <div class="ico">3</div>
+          <b>验证码桥自动识别</b>
+          <span>复制验证码并弹出通知。</span>
+        </div>
       </div>
+
+      <ol class="num-list">
+        <li>在电脑上打开<strong>手机连接</strong>。可以在验证码桥的“手机连接 · 备用”卡片里点“打开手机连接”，也可以在 Windows 开始菜单里搜索。</li>
+        <li>按“手机连接”的提示配对 iPhone，并保持两台设备靠近、蓝牙开启。首次使用可能需要登录 Microsoft 账户。</li>
+        <li>保持“手机连接”运行。验证码桥会自动切到它的“短信”页读取会话；窗口可以留在后台。</li>
+        <li>发一条新短信测试。电脑剪贴板出现验证码，就说明本机模式可用。</li>
+      </ol>
 
       <div class="callout warn">
-        <span class="tag">关键：两处地址必须一致</span>
-        <p>电脑上“地址”一栏只是显示和复制用，它不会自动改写 iPhone 上的快捷指令。你点了“换地址”或切换了中继线路之后，要把新地址重新复制并替换到快捷指令的 URL 字段，否则验证码不会到达电脑。</p>
+        <span class="tag">这条路的限制</span>
+        <p>手机必须在电脑附近，蓝牙不能断，“手机连接”不能退出。手机离开电脑、蓝牙断开，或“手机连接”未连接时，这条路不通；这种时候请用上面的中继模式。</p>
       </div>
 
-      <h3>云端中继线路（不修改配置文件）</h3>
-      <p>右键托盘图标 → <strong>云端中继线路</strong>，可以在内置的多个 ntfy 兼容服务器之间切换，或点 <strong>“换一个中继主题…”</strong>。切换服务器会同时生成新主题，旧地址立即失效；切换后请把界面上的新地址填回快捷指令。</p>
-      <p class="small">内置线路：ntfy.sh（官方）、ntf-ai.app、ntfy.envs.net、ntfy.mzte.de、ntfy.tedomum.fr。公共中继由第三方维护，速度和可达性随地区与时间变化；某个线路连不上时换另一个即可。</p>
-
-      <details>
-        <summary>自建 ntfy 中继（完全掌控，进阶）</summary>
-        <div class="details-body">
-          <ol class="num-list">
-            <li>在一台手机和电脑都能访问的服务器上部署 <a href="https://docs.ntfy.sh/install/" target="_blank" rel="noopener">ntfy</a>，并给它配置 HTTPS（手机快捷指令通过 HTTPS 提交；电脑通过 WSS 订阅）。</li>
-            <li>从托盘菜单退出验证码桥，用记事本打开 <code>%LOCALAPPDATA%\CodeBridge\config.json</code>。</li>
-            <li>把 <code>"RelayBaseUrl"</code> 改成你的服务器地址（例如 <code>https://ntfy.example.com</code>），保存；<code>"RelayTopic"</code> 保持原样或自行留空让程序重新生成。</li>
-            <li>重新启动验证码桥，把界面上的新“地址”复制到快捷指令。</li>
-          </ol>
-          <p class="small">当前版本中继请求不带认证头，所以服务器需要允许匿名发布/订阅（依靠随机主题和电脑端令牌保护）。如果服务器只允许登录访问，请改用支持匿名发布的线路，或只用局域网/Tailscale 直连。</p>
-        </div>
-      </details>
-
-      <div class="callout info">
-        <span class="tag">“任意网络”的边界</span>
-        <p>任何工具都无法在网络完全断开时工作。跨网络模式要求两台设备都能上网，且都能访问你选择的中继服务器；极少数网络会拦截或限速特定中继。遇到这种情况，换一条内置中继线路、改用 Tailscale 直连，或在同一个 Wi-Fi 下使用局域网直连即可。</p>
-      </div>
+      <p class="small">本机模式不需要“地址”“令牌”或任何 iPhone 自动化，也不通过中继服务器传输短信。</p>
     </section>
 
     <!-- ============================================================ FAQ -->
     <section class="panel" id="faq">
       <p class="section-kicker">Troubleshooting</p>
-      <h2>常见问题排查</h2>
-      <div class="faq-list">
-        <details>
-          <summary>电脑顶部显示“云端中继重连中…”或一直“连接中”</summary>
-          <div class="details-body">
-            <p>说明电脑暂时连不上当前中继服务器。等待几秒它会自动重连；如果一直不行，右键托盘图标 → <strong>云端中继线路</strong> 换一个线路。若你正在使用自建中继，请确认地址正确、服务器在线、HTTPS/WSS 可用，以及电脑能访问它。重连期间如果同一 Wi-Fi 可用，可以临时在“地址”处点“换地址”切到局域网地址并更新快捷指令。</p>
-          </div>
-        </details>
-        <details>
-          <summary>连上了中继，短信也触发了，但电脑没有复制</summary>
-          <div class="details-body">
-            <ul class="tight">
-              <li>检查快捷指令里的 <strong>地址</strong> 是否与电脑当前“地址”一栏完全一致，尤其是末尾的随机主题；手工输入很容易漏字符，建议直接复制粘贴。</li>
-              <li>检查 <strong>token</strong> 字段是否与电脑“令牌”完全一致且没有多余空格/换行。电脑不会告诉你“令牌错了”，但日志会记录“令牌不匹配”。</li>
-              <li>检查请求体字段名是否是 <code>text</code> 和 <code>token</code>，并且正文变量确实选中了“内容 / Content”。如果正文是空的，中继会返回成功，但电脑识别不到验证码。</li>
-              <li>确认自动化里的“信息包含”包含短信里的词（默认“验证码”）。比如短信写“动态码”，而条件只写了“验证码”，就不会触发。</li>
-              <li>看电脑托盘菜单 → 打开数据文件夹 → <code>bridge.log</code>。日志只记录网络状态、长度和拒绝原因，不包含验证码正文或令牌。</li>
-            </ul>
-          </div>
-        </details>
-        <details>
-          <summary>iPhone 根本没运行自动化</summary>
-          <div class="details-body">
-            <ul class="tight">
-              <li>自动化总开关必须打开，触发器“已启用”；如果界面有“运行前确认 / 运行前询问”，必须关闭。</li>
-              <li>系统设置里必须允许“快捷指令”通知（不要为了清静关掉）；低电量模式会延迟后台运行。</li>
-              <li>重启后需要至少解锁一次手机，自动化才会恢复；系统更新后检查触发器是否仍启用。</li>
-              <li>用流量时，确认“快捷指令”被允许使用蜂窝数据：设置 → 蜂窝网络 → 快捷指令。</li>
-              <li>发一条真实短信，而不是在快捷指令里手动点运行。</li>
-            </ul>
-          </div>
-        </details>
-        <details>
-          <summary>同一 Wi-Fi 下，局域网地址打不开（Safari 也打不开 /health）</summary>
-          <div class="details-body">
-            <ul class="tight">
-              <li>点击电脑界面上的“换地址”切换到正确的网卡地址（多网卡、虚拟机网卡时容易选错）。</li>
-              <li>Windows 防火墙需要允许“验证码桥 / CodeBridge”在“专用网络”入站；如果第一次运行时点了取消，请到 Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙里放行。</li>
-              <li>确认 iPhone 和电脑连接的是同一个 Wi-Fi，且路由器没有开启“AP 隔离/客户端隔离”。访客 Wi-Fi 常会隔离设备。</li>
-              <li>校园网、公司网络可能会隔离无线客户端或阻止入站；这种环境请使用云端中继。</li>
-              <li>用 Safari 访问 <code>http://电脑IP:8765/health</code>，正常会看到一小段包含 <code>"ok":true</code> 的文字。</li>
-            </ul>
-          </div>
-        </details>
-        <details>
-          <summary>“换地址”点了没反应 / 没有局域网地址</summary>
-          <div class="details-body">
-            <p>电脑没有检测到可用的 Wi-Fi 或以太网 IPv4 地址，或者局域网监听没有启动（端口被占用）。云端中继不受影响；修复网络后在“地址”处再点“换地址”。如果只想用云端中继，可以忽略这项。日志里的“局域网端口被占用，已改用 …”说明备用端口变了，界面会显示实际端口。</p>
-          </div>
-        </details>
-        <details>
-          <summary>验证码识别错了，或者没识别出来</summary>
-          <div class="details-body">
-            <p>电脑端支持常见格式：4–8 位数字、<code>123-456</code>、<code>902 113</code>、<code>G-739201</code>、字母数字混合码等，并会避开金额、日期、电话号码等数字。它要求短信里出现验证码类关键词（验证码、动态码、校验码、OTP、code 等）。如果某条短信识别不对，可以打开数据文件夹里的 <code>bridge.log</code> 看是否记录了“未识别到验证码”；不要直接把完整短信发到公开场合求助，里面可能有个人信息。</p>
-          </div>
-        </details>
-        <details>
-          <summary>Ctrl+Alt+O 没反应</summary>
-          <div class="details-body">
-            <p>热键可能被其他程序占用。启动时日志会记录“Ctrl+Alt+O 热键注册失败”。不影响自动复制，按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 仍可用。另外，热键无法向以管理员身份运行的窗口输入内容；最近验证码超过 5 分钟也会失效。</p>
-          </div>
-        </details>
-        <details>
-          <summary>如何彻底退出程序？</summary>
-          <div class="details-body">
-            <p>右键任务栏通知区域里的验证码桥图标 → “退出验证码桥”。点主窗口右上角 × 只会隐藏到托盘，程序仍在后台接收验证码。</p>
-          </div>
-        </details>
-      </div>
+      <h2>出问题怎么办</h2>
+      <p>按顺序检查，通常一两分钟就能找到原因。也可以在 <a href="https://github.com/Jayfu3/codebridge/issues">GitHub Issues</a> 提问；发日志前请先看文末的隐私提醒。</p>
+
+      <ol class="num-list">
+        <li><strong>先看电脑。</strong>验证码桥还在运行吗？顶部是否显示“云端中继在线”？电脑能上网吗？如果网络未连接，先重开软件，或右键托盘图标换一个中继线路（换线路后要用新的地址和令牌更新 iPhone 自动化）。</li>
+        <li><strong>再看 iPhone 有没有弹出“信息”通知。</strong>手机要锁屏、不要打开“信息”；关闭专注模式；设置 → 通知 → 信息里确认允许通知、锁屏显示和显示预览都开着。</li>
+        <li><strong>检查自动化。</strong>快捷指令 → 自动化 → 找到“我收到信息的通知时”：总开关是绿色吗？点进去，触发器是不是“通知”、App 是“信息”、筛选是“信息 包含 验证码”、“已启用”打开了吗？</li>
+        <li><strong>检查动作里的两个值。</strong>打开“获取 URL 内容”：URL 必须等于电脑“地址”；<code>token</code> 必须等于电脑“令牌”。如果电脑上点过换地址或重新生成令牌，这里也要更新。请求体选 JSON，<code>text</code> 选“通知 → 正文”。</li>
+        <li><strong>检查权限。</strong>快捷指令 ⓘ → 隐私：锁定时允许运行要打开，<code>ntfy.sh</code> 访问要打开。第一次手动运行时，记得在弹出的提示里点“允许”。</li>
+        <li><strong>检查是不是被系统暂停了。</strong>手机重启后需要解锁一次；低电量模式或专注模式可能让通知延迟；iOS 更新后要重新确认权限。</li>
+        <li><strong>检查短信内容。</strong>测试短信必须包含“验证码”三个字。如果你的平台发的是“动态码”“校验码”等，请在筛选条件里再加一条对应关键词。</li>
+        <li><strong>还是不行？</strong>右键托盘图标 → 打开数据文件夹，查看 <code>bridge.log</code>。日志不含短信正文、验证码和令牌。求助时请附上 iPhone 系统版本、软件版本和日志最后一段，不要公开地址、令牌或真实验证码。</li>
+      </ol>
+
+      <details>
+        <summary>我想确认走的是中继，不是本机“手机连接”</summary>
+        <div class="details-body"><p>把手机带离电脑、断开蓝牙，或退出 Windows“手机连接”，然后用手机流量再发一条测试短信。手机和电脑都能上网时，电脑仍能收到，就说明走的是中继。成功时日志里会出现“云端中继收到验证码”。</p></div>
+      </details>
+      <details>
+        <summary>之前照着旧教程做过“信息”自动化，还能用吗？</summary>
+        <div class="details-body"><p>在当前 iOS 27.3 上，旧“信息”触发器不会稳定触发。请把它关闭或删除，按本教程重新创建“通知”触发器。旧的“获取 URL 内容”动作如果已经填好地址和令牌，可以复用，但最终请让“通知”触发器调用它。</p></div>
+      </details>
+      <details>
+        <summary>手动运行只返回一串 JSON，没有复制验证码</summary>
+        <div class="details-body"><p>正常。手动运行时没有真实的短信通知，也就没有验证码可转发；那次运行只是用来允许联网。请锁屏后用真实短信测试。</p></div>
+      </details>
+      <details>
+        <summary>验证码没有复制，或者复制的是旧的</summary>
+        <div class="details-body"><p>验证码桥只处理新到达的通知，不会补收历史短信。请用一条新短信再试。如果验证码识别错误，请确认短信里同时有验证码关键词和 4–8 位数字；也可以打开“最近验证码”手动复制。</p></div>
+      </details>
+      <details>
+        <summary>Ctrl+Alt+O 没反应</summary>
+        <div class="details-body"><p>以管理员身份运行的程序可能收不到模拟按键，这是 Windows 的限制；在普通窗口里按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 即可，或在验证码桥窗口点“复制”。</p></div>
+      </details>
+      <details>
+        <summary>“手机连接”备用模式没反应</summary>
+        <div class="details-body"><p>确认 Windows“手机连接”还在运行并与 iPhone 已连接；蓝牙没有断；手机就在电脑附近。验证码桥会自动切到“短信”页，不用手动点短信。重启电脑后，重新打开“手机连接”。</p></div>
+      </details>
+      <p class="small">隐私提醒：<code>bridge.log</code> 不含短信正文、验证码和令牌；但 GitHub Issues 是公开的，发之前请确认没有个人信息。</p>
     </section>
 
     <!-- ============================================================ SECURITY -->
     <section class="panel" id="security">
-      <p class="section-kicker">Privacy & limits</p>
-      <h2>安全、隐私与限制</h2>
-      <ul>
-        <li><strong>只处理你匹配的短信。</strong> iPhone 只会把触发器关键词匹配到的新短信发给快捷指令。工具不读取历史短信，也不需要安装任何读取短信的 iPhone App。</li>
-        <li><strong>云端中继能看到传输内容。</strong> 默认的 ntfy.sh 等公共服务会接收到 JSON（含短信正文和令牌），并按其规则暂存消息（ntfy.sh 默认缓存最长 12 小时）。电脑只在内存中保留识别出的验证码，不把短信正文写入磁盘；但中继服务不是端到端加密的。主题名是一段随机密钥，请把它当作密码。</li>
-        <li><strong>电脑会校验令牌。</strong> 拿到中继主题的人如果不知道令牌，可以发布消息，但电脑会拒绝；不过他们可能读到中继里暂存的消息。想避免第三方接触内容，请使用局域网/Tailscale 直连，或自建中继。</li>
-        <li><strong>明文 HTTP 只用于局域网备用。</strong> 局域网直连在局域网内使用 HTTP（带令牌），仅请求和接受私有/回环/Tailscale 地址。不要把这个端口映射到公网。</li>
-        <li><strong>配置文件会保存令牌。</strong> <code>%LOCALAPPDATA%\CodeBridge\config.json</code> 里保存令牌、中继地址/主题等，供程序重启后继续使用；不会保存短信正文或验证码历史。请不要把这个文件发给别人。</li>
-        <li><strong>验证码会经过 Windows 剪贴板。</strong> 任何能读取剪贴板的程序都可能看到它；Windows 剪贴板历史/云同步也可能保留副本。验证码通常几分钟内失效，请勿长期保存。</li>
-        <li><strong>iOS 自动化并非 100% 保证。</strong> 锁屏运行、重启后首次解锁、低电量模式、系统更新、专注模式等因素都可能影响触发；本工具不能替代时间极端紧迫场景下的手动确认。</li>
+      <p class="section-kicker">Privacy &amp; limits</p>
+      <h2>安全与限制</h2>
+      <ul class="tight">
+        <li><strong>中继能看到内容。</strong>默认的 <code>ntfy.sh</code> 是第三方公共服务，不是端到端加密。它会收到通知正文和令牌，并可能暂存消息（ntfy.sh 默认最长 12 小时）。请不要把“地址”发给别人。</li>
+        <li><strong>令牌保护你的电脑。</strong>不知道令牌的人，即使向地址发布消息，电脑也会拒绝；但能读到该地址下中继消息的人仍可能看到内容。要更私密，可以在手机就在电脑旁时使用“手机连接”，或自行部署 ntfy（项目 README 有说明）。</li>
+        <li><strong>电脑不保存短信正文。</strong>验证码只放在内存里；日志只写状态和长度，不写验证码、令牌或正文。剪贴板会暂时保存验证码，Windows 剪贴板历史或云同步可能留下副本。</li>
+        <li><strong>本机模式通过 Windows UI Automation 读取“手机连接”的界面文字。</strong>它不读取手机数据库，不需要给 iPhone 装 App。</li>
+        <li><strong>iOS 的限制。</strong>中继模式依赖“信息”通知、快捷指令自动化和联网权限；系统设置、专注模式、低电量、重启或系统更新都可能影响它。它不是 100% 无人值守的保证。</li>
+        <li><strong>不要向任何人透露验证码。</strong>本工具只负责把验证码从你的手机送到你的电脑；任何自称客服、亲友或工作人员索要验证码的人，都请拒绝。</li>
       </ul>
-      <div class="callout danger">
-        <span class="tag">不要把验证码告诉任何人</span>
-        <p>本工具只负责把短信验证码从你的手机送到你的电脑。任何自称客服、亲友或平台工作人员索要验证码的人，都应拒绝。不要将包含地址和令牌的截图公开分享。</p>
-      </div>
+
+      <h3>想更安全，可以怎么做？</h3>
+      <ul class="tight">
+        <li><strong>别把地址、令牌发出去。</strong>不要把窗口截图发给别人，也不要把地址贴在公开聊天或网页里。</li>
+        <li><strong>更敏感的手机号，优先用备用“手机连接”。</strong>手机就在电脑旁时，本机模式不经过任何云端中继。</li>
+        <li><strong>不想让中继保存消息：</strong>在 iPhone 的“获取 URL 内容”动作里展开<strong>头部</strong>，添加一行：名称 <code>Cache</code>，值 <code>no</code>。ntfy 收到后不会把这条消息缓存下来。这只减少“留在服务器上”的时间，中继服务仍会看到当时的内容。</li>
+        <li><strong>完全不在云端中转：</strong>可以用自己的服务器部署 ntfy，或者让 iPhone 和电脑通过 Tailscale 组成加密直连后使用“局域网直连”地址。这两种办法需要额外设置，适合愿意折腾的人；项目 README 有说明。</li>
+        <li><strong>端到端加密不是当前功能。</strong>本版本没有内置；要在公共中继上做真正的端到端加密，通常需要额外安装提供加密动作的 App，并改造电脑端解密。普通用户不建议为了这个增加复杂度。</li>
+      </ul>
     </section>
 
     <!-- ============================================================ UNINSTALL -->
     <section class="panel" id="uninstall">
-      <p class="section-kicker">Clean up</p>
-      <h2>卸载</h2>
+      <p class="section-kicker">Update &amp; clean up</p>
+      <h2>更新、重置与卸载</h2>
+      <h3>换地址或令牌之后</h3>
+      <p>在电脑上点了“换地址”或“重新生成令牌”后，打开 iPhone 的“获取 URL 内容”动作，把 URL 和 <code>token</code> 换成电脑上显示的新值；否则电脑会拒收。</p>
+
+      <h3>卸载</h3>
       <ol class="num-list">
         <li>右键托盘图标 → “退出验证码桥”。</li>
-        <li>在程序窗口底部取消勾选“登录 Windows 时自动启动”；或删除注册表启动项 <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> 里的 <code>CodeBridge</code>。</li>
-        <li>在 iPhone 快捷指令里删除那条带“收到信息的通知时”触发器的自动化，以及对应的远程快捷指令。</li>
-        <li>如果做过自建中继，停用并删除你的中继服务；如果添加过 Windows 防火墙规则，也可以一并删除。</li>
-        <li>删除程序 <code>验证码桥.exe</code>，以及数据文件夹 <code>%LOCALAPPDATA%\CodeBridge</code>（内含配置、日志、教程）。</li>
+        <li>在验证码桥窗口底部取消“登录 Windows 时自动启动”，或删除启动项 <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> 里的 <code>CodeBridge</code>。</li>
+        <li>在 iPhone 快捷指令里删除“我收到信息的通知时”这条自动化，以及不再需要的“获取 URL 内容”快捷指令。</li>
+        <li>删除 <code>验证码桥.exe</code> 和 <code>%LOCALAPPDATA%\CodeBridge</code> 文件夹（配置、日志和教程）。</li>
+        <li>如果用过备用“手机连接”，可以在 Windows 设置里取消手机配对；如果自建过中继，停用对应服务。</li>
       </ol>
-      <p class="small">卸载后，中继服务器上可能仍有按服务规则暂存的历史消息（最长 12 小时），过期后自动清除；如果希望立即作废主题，可以在卸载前先换一个中继主题，或直接停止使用该中继账号。</p>
+      <p class="small">卸载后，ntfy 等中继服务可能仍按规则暂存历史消息，过期后自动清除。想让旧地址立刻失效，可以在卸载前先在软件里“换地址”。</p>
     </section>
 
   </article>
 
   <aside class="sidebar" aria-label="配置清单与快捷操作">
     <div class="panel">
-      <h3>配置检查清单</h3>
+      <h3>中继模式检查清单</h3>
       <ul class="check-list">
-        <li><b>电脑已运行验证码桥</b>顶部显示“云端中继在线”或“手机连接已接入 · 本地自动同步”。</li>
-        <li><b>已经复制地址与令牌</b>从电脑窗口，而不是从示例里抄。</li>
-        <li><b>远程模式</b>已配置“通知”触发器和“获取 URL 内容”动作，并允许锁定时运行。</li>
-        <li><b>自动化已开启</b>通知触发器总开关为绿色，筛选“信息包含验证码”。</li>
-        <li><b>请求设置正确</b>获取 URL 内容，POST / JSON：<code>text</code> = 通知正文，<code>token</code> = 令牌。</li>
-        <li><b>已用真实短信验证</b>电脑通知 + 剪贴板都出现验证码。</li>
-        <li><b>推荐：已开启开机启动</b>取消底部勾选即可关闭。</li>
+        <li><b>电脑端</b>验证码桥在运行，顶部显示“云端中继在线”。</li>
+        <li><b>地址和令牌</b>与电脑窗口一致，没有发给别人。</li>
+        <li><b>iPhone 通知</b>“信息”允许通知、锁屏显示和显示预览。</li>
+        <li><b>触发器</b>“通知”，App 是“信息”，筛选是“信息 包含 验证码”。</li>
+        <li><b>动作</b>“获取 URL 内容”：POST、JSON，<code>text</code> = 通知正文，<code>token</code> = 令牌。</li>
+        <li><b>权限</b>“已启用”“锁定时允许运行”和 <code>ntfy.sh</code> 访问都打开。</li>
+        <li><b>自动化总开关</b>自动化列表里是绿色。</li>
+        <li><b>验证过</b>锁屏后收到过一条真实验证码。</li>
       </ul>
     </div>
     <div class="panel">
       <h3>快捷操作</h3>
       <div class="quick-actions">
         <div><b>Ctrl + V</b>粘贴刚到达的验证码。</div>
-        <div><b>Ctrl + Alt + O</b>把最近验证码打进当前输入框。</div>
-        <div><b>点 ×</b>隐藏到托盘，接收不中断。</div>
-        <div><b>右键托盘图标</b>切换中继线路、复制令牌、打开本教程。</div>
+        <div><b>Ctrl + Alt + O</b>把最近验证码输入当前窗口。</div>
+        <div><b>点 ×</b>缩到托盘，接收不中断。</div>
+        <div><b>右键托盘图标</b>复制地址/令牌、切换中继线路、打开本教程。</div>
       </div>
     </div>
     <div class="panel sticky-note warn-note">
       <h3>出问题时先看</h3>
-      <p>电脑托盘 → 打开数据文件夹 → <code>bridge.log</code>。日志不含验证码和令牌，安全可查。然后按<a href="#faq">常见问题</a>逐项核对。</p>
+      <p>先确认手机锁屏时会弹出“信息”通知，再检查自动化总开关。需要日志时，右键托盘图标 → 打开数据文件夹 → <code>bridge.log</code>；日志不含验证码和令牌。</p>
+      <p><a href="#faq">查看排查步骤 →</a></p>
     </div>
   </aside>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>验证码桥 v1.0.0 · 本机识别 · 无账号 · 不保存短信正文</span>
-    <span><a href="#how">回到顶部 ↑</a></span>
+    <span>验证码桥 v1.0.0 · 推荐中继模式 · 不保存短信正文</span>
+    <span><a href="https://github.com/Jayfu3/codebridge">GitHub</a> · <a href="#start">回到顶部 ↑</a></span>
   </div>
 </footer>
 
