@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>13.0</LangVersion>
+    <AssemblyName>CodeBridge</AssemblyName>
+    <RootNamespace>CodeBridge.App</RootNamespace>
+    <AssemblyTitle>验证码桥</AssemblyTitle>
+    <Product>验证码桥</Product>
+    <Description>把 iPhone 验证码自动复制到 Windows 剪贴板</Description>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+    <ApplicationDefaultFont>Microsoft YaHei UI, 9pt</ApplicationDefaultFont>
+    <DebugType>embedded</DebugType>
+    <!-- Custom runtime-only controls are not edited in the WinForms designer. -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CodeBridge.Core\CodeBridge.Core.csproj" />
+    <EmbeddedResource Include="..\..\assets\app.ico" LogicalName="CodeBridge.app.ico" />
+    <EmbeddedResource Include="..\..\docs\app-icon.png" LogicalName="CodeBridge.app-icon.png" />
+    <EmbeddedResource Include="..\..\docs\guide.html" LogicalName="CodeBridge.guide.html" />
+    <EmbeddedResource Include="..\..\docs\images\guide-remote-*.jpg" LogicalName="CodeBridge.guide.images.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\docs\import.html" LogicalName="CodeBridge.import.html" />
+    <EmbeddedResource Include="..\..\docs\qrcode.min.js" LogicalName="CodeBridge.qrcode.js" />
+    <EmbeddedResource Include="..\..\assets\shortcut\codebridge.shortcut" LogicalName="CodeBridge.shortcut" />
+  </ItemGroup>
+
+</Project>

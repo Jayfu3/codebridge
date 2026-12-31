@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f5fa">
+<title>导入快捷指令 · 验证码桥</title>
+<style>
+  :root {
+    --page: #f2f5fa;
+    --ink: #101828;
+    --muted: #667085;
+    --line: #e4e9f2;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --hero-1: #0b1637;
+    --hero-2: #17337a;
+    --hero-3: #275fd4;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+      "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  .page { width: min(100%, 980px); margin: 0 auto; padding: 18px 16px 48px; }
+  .hero {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 14px;
+    padding: 20px 20px 18px;
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 94% -20%, rgba(56,189,248,.55), transparent 40%),
+      radial-gradient(circle at 72% 110%, rgba(129,140,248,.38), transparent 42%),
+      linear-gradient(120deg, var(--hero-1) 0%, var(--hero-2) 58%, var(--hero-3) 100%);
+    color: #fff;
+    box-shadow: 0 18px 40px rgba(23, 51, 122, .20);
+  }
+  .hero-icon {
+    display: grid; place-items: center; flex: 0 0 auto;
+    width: 46px; height: 46px; border-radius: 13px;
+    background: linear-gradient(160deg, #6ea8ff, #2563eb);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.32), 0 6px 16px rgba(0,0,0,.18);
+    font-weight: 800; font-size: 22px;
+  }
+  .hero h1 { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: .01em; }
+  .hero p { margin: 3px 0 0; color: #c7d7f8; font-size: 12.5px; }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 8px; padding: 4px 10px;
+    border-radius: 999px; background: rgba(255,255,255,.12);
+    color: #f2f7ff; font-size: 11px; font-weight: 600;
+  }
+  .hero-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  .hero-flow { position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 600; color: #e3ecff; background: rgba(255,255,255,.11); padding: 5px 10px; border-radius: 999px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+  .card {
+    background: #fff; border-radius: 18px; padding: 18px 18px 16px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.03);
+  }
+  .qr-card { order: -1; text-align: center; }
+  .qr-card h2 { margin: 0 0 3px; font-size: 17px; }
+  .qr-card p { color: var(--muted); font-size: 12.5px; margin: 0 0 12px; }
+  .qr-box {
+    width: 232px; height: 232px; max-width: 100%; margin: 0 auto;
+    display: grid; place-items: center; padding: 11px;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--line), 0 18px 40px rgba(16,24,40,.12);
+  }
+  .qr-box canvas, .qr-box img, .qr-box table { width: 100% !important; height: 100% !important; }
+  .qr-url { margin-top: 12px; display: inline-block; padding: 6px 12px; border-radius: 9px; background: #f6f8fc; color: var(--muted); font-size: 11.5px; word-break: break-all; }
+  .qr-warning { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fff6e5; color: #93520b; font-size: 12px; text-align: left; }
+  .section-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 17px; }
+  .section-title .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: #eef4ff; color: var(--accent); font-size: 12px; font-weight: 800; }
+  .lead { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .primary-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 48px; padding: 10px 16px;
+    border-radius: 12px; background: var(--accent); color: #fff;
+    font-size: 15px; font-weight: 700; text-decoration: none;
+    box-shadow: 0 8px 18px rgba(37,99,235,.24);
+  }
+  .primary-btn:active { background: var(--accent-dark); transform: translateY(1px); }
+  .primary-btn svg { width: 18px; height: 18px; }
+  .soft-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 44px; padding: 9px 14px; margin-top: 9px;
+    border: 1px solid #dde5f0; border-radius: 12px; background: #fff;
+    color: #25324a; font-size: 14px; font-weight: 600; text-decoration: none;
+  }
+  .hint { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+  ul.steps { margin: 0; padding-left: 20px; }
+  ul.steps li { margin: 8px 0; color: #344054; font-size: 13.5px; }
+  ul.steps li strong { color: var(--ink); }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 6px; background: #eef4ff; color: var(--accent-dark); font-size: .92em; font-weight: 600; white-space: nowrap; }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #f2f4f7; color: #475467; font-size: .9em; white-space: nowrap; }
+  .note { margin: 12px 0 0; padding: 11px 12px; border-radius: 11px; background: #f6f8fc; color: var(--muted); font-size: 12px; }
+  .note strong { color: #344054; }
+  .testing { margin-top: 12px; padding: 11px 12px; border-radius: 11px; background: #ecfdf3; color: #067647; font-size: 12.5px; }
+  .footer { margin-top: 16px; color: #98a2b3; font-size: 11.5px; text-align: center; }
+  .desktop-only { display: none; }
+  @media (min-width: 760px) {
+    .page { padding: 26px 24px 56px; }
+    .hero { padding: 24px 26px; }
+    .hero h1 { font-size: 25px; }
+    .desktop-only { display: block; }
+    .phone-only { display: none; }
+    .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; margin-top: 16px; }
+    .qr-card { order: 2; position: sticky; top: 20px; padding: 20px 18px 18px; }
+    .steps-card { order: 1; }
+    .qr-box { width: 220px; height: 220px; }
+  }
+  @media (max-width: 759px) {
+    .qr-card { display: none; }
+    .hero-flow { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="hero-icon" aria-hidden="true">✓</div>
+    <div>
+      <h1>验证码桥 · 快捷指令</h1>
+      <p>旧版快捷指令导入页（已弃用）。当前远程模式改用 iOS 27“通知”触发器，请查看应用内“使用教程”。</p>
+      <span class="hero-chip"><i></i> 电脑与 iPhone 需在同一 Wi-Fi 才能打开本页</span>
+    </div>
+    <span class="hero-flow">iPhone → PC</span>
+  </header>
+
+  <div class="card note" style="margin:14px 16px 0;border-color:#f2b8bd;background:#fff5f5;color:#7a2028">
+    <strong>这是旧版导入页（已弃用）。</strong>当前的远程模式使用“通知”触发器，不再使用下面的“信息”自动化步骤。如果手机就在电脑旁边，请直接使用“手机连接”本机同步，不需要导入快捷指令。
+  </div>
+
+  <div class="layout">
+    <aside class="card qr-card desktop-only">
+      <h2>用 iPhone 扫码</h2>
+      <p>用相机扫下面二维码，然后在手机上完成导入。</p>
+      <div id="qrcode" class="qr-box" aria-label="导入页二维码"></div>
+      <span class="qr-url" id="qr-url">正在生成…</span>
+      <div id="qr-warning" class="qr-warning">当前地址是本机回环地址，手机无法打开。请在电脑托盘菜单选择“手机导入快捷指令（远程模式）”重新打开本页。</div>
+    </aside>
+
+    <main>
+      <section class="card steps-card">
+        <h2 class="section-title"><span class="n">1</span>导入快捷指令</h2>
+        <p class="lead">下载并添加“验证码桥发码”快捷指令。它会把短信内容发到电脑窗口里显示的地址。</p>
+        <a class="primary-btn" href="/shortcut" download="CodeBridge.shortcut">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          下载并添加“验证码桥发码”
+        </a>
+        <a class="soft-btn phone-only" href="shortcuts://" id="open-shortcuts">打开“快捷指令”App</a>
+        <ul class="steps">
+          <li>第一次运行（或导入）时会提示粘贴两项：<strong>地址</strong>和<strong>令牌</strong>。请复制电脑窗口里对应的值粘贴进去。</li>
+          <li>如果导入按钮没有直接出现，请在“文件”中点击下载的 <span class="tag">CodeBridge.shortcut</span>，再选择用“快捷指令”打开。</li>
+          <li>如果提示快捷指令“不受信任”或被禁止添加，请到 <strong>设置 → 快捷指令</strong>（部分版本在“高级”里）打开 <strong>允许不受信任的快捷指令</strong>，再回到导入页重试。</li>
+          <li>添加后先点一次 <span class="pill">▶</span> 运行。若提示“需要输入”，输入任意文字即可；自动化运行时会自动把短信传进去。</li>
+          <li>如果运行时没有弹出这两个问题，请打开快捷指令手动填写：在 <span class="tag">文本</span> 动作里粘贴令牌；在 <span class="tag">获取 URL 内容</span> 的 URL 里粘贴地址。</li>
+        </ul>
+        <div class="note"><strong>地址、令牌只保存在你的手机和电脑上</strong>；这份快捷指令模板里没有写入它们。导入本页的模板本身不含任何密钥。</div>
+      </section>
+
+      <section class="card steps-card" style="margin-top:14px">
+        <h2 class="section-title"><span class="n">2</span>创建“信息”自动化</h2>
+        <p class="lead">iOS 不允许导入“个人自动化”，所以这一步只需在手机上点几下。</p>
+        <ul class="steps">
+          <li>打开 <strong>快捷指令 → 自动化</strong>，点右上角 <strong>＋</strong>，选择 <strong>信息</strong>。</li>
+          <li>发件人留空（任意发件人）；打开 <strong>信息包含</strong>，填写 <span class="pill">验证码</span>（也可以按需添加 code、verification、OTP 等关键词，或为每个关键词建一条自动化）；选择 <strong>立即运行</strong>，关闭 <strong>运行时通知</strong>，点下一步。</li>
+          <li>选择 <strong>新建空白自动化</strong>，添加操作 <strong>运行快捷指令</strong>。</li>
+          <li>快捷指令选择 <strong>验证码桥发码</strong>；点输入框，选择变量 <strong>输入快捷指令的信息</strong>（不同的 iOS 版本也可能显示为“信息”或“Shortcut Input”）。</li>
+          <li>点 <strong>完成</strong> 保存。</li>
+        </ul>
+        <div class="note"><strong>没有“运行快捷指令”的输入选项？</strong> 可以在自动化里直接添加“获取 URL 内容”：方法与导入的快捷指令相同，请求体 JSON 含 <span class="tag">text</span> 和 <span class="tag">token</span>。完整图文步骤在电脑上的“使用教程”里。</div>
+      </section>
+
+      <section class="card steps-card" style="margin-top:14px">
+        <h2 class="section-title"><span class="n">3</span>发一条短信测试</h2>
+        <ul class="steps">
+          <li>用另一部手机给这台 iPhone 发一条包含验证码的短信，例如“验证码 123456”。</li>
+          <li>iPhone 顶部的快捷指令通知出现后，电脑应自动复制验证码；电脑窗口的“最近验证码”也会出现记录。</li>
+          <li>如果没收到，请确认：手机与电脑的“信息自动化”已开启“立即运行”；快捷指令里的地址和令牌与电脑一致；电脑应用正在运行。更多排错见 <strong>使用教程</strong>。</li>
+        </ul>
+        <div class="testing">测试成功后，电脑会自动把 4–8 位验证码复制到剪贴板，按 <strong>Ctrl+Alt+O</strong> 可把最近验证码直接输入到当前光标处。</div>
+      </section>
+    </main>
+  </div>
+
+  <p class="footer">验证码桥 · 本地快捷指令导入页</p>
+</div>
+<script src="/import/qrcode.js"></script>
+<script>
+(function () {
+  var qrEl = document.getElementById('qrcode');
+  if (qrEl && typeof QRCode === 'function') {
+    try {
+      new QRCode(qrEl, {
+        text: window.location.origin + '/import',
+        width: 220,
+        height: 220,
+        colorDark: '#101828',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      document.getElementById('qr-url').textContent = window.location.origin + '/import';
+    } catch (e) {
+      qrEl.textContent = '二维码生成失败';
+    }
+  }
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname)) {
+    var warning = document.getElementById('qr-warning');
+    if (warning) warning.style.display = 'block';
+  }
+})();
+</script>
+</body>
+</html>
