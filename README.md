@@ -2,7 +2,7 @@
 
 把 iPhone 收到的短信验证码自动送到 Windows 电脑的剪贴板。手机不用装 App，电脑上按 `Ctrl+V` 就能粘贴。
 
-[下载最新版本](https://github.com/Jayfu3/codebridge/releases/latest) · [使用教程](docs/guide.html) · [MIT License](LICENSE)
+[下载最新版本](https://github.com/Jayfu3/codebridge/releases/latest) · [在线图文教程](https://jayfu3.github.io/codebridge/) · [教程源码](docs/guide.html) · [MIT License](LICENSE)
 
 <p align="center">
   <img src="docs/app-preview.png" alt="验证码桥界面预览" width="680">
@@ -83,7 +83,7 @@
 
 把 iPhone 锁屏，用另一台设备发一条内容包含“验证码”的短信（例如 `测试验证码 482913`）。电脑日志应出现“云端中继收到验证码”，剪贴板出现验证码，窗口“最近验证码”同步更新。
 
-完整步骤、原理说明和排错见 **[docs/guide.html](docs/guide.html)**（应用内“查看教程”打开的也是它）。应用内教程的图片会释放到数据目录的 `images` 文件夹。
+完整步骤、原理说明和排错见 **[在线图文教程](https://jayfu3.github.io/codebridge/)** 或 [docs/guide.html](docs/guide.html)（应用内“查看教程”打开的也是它）。应用内教程的图片会释放到数据目录的 `images` 文件夹。
 
 > 远程模式的边界：它依赖“信息”通知到达。手机正打开“信息”会话、通知被关闭、通知预览被隐藏，或被专注模式/通知摘要拦截时，可能不触发。这是 iOS 通知机制的限制。
 
